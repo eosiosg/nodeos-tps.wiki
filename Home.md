@@ -29,3 +29,15 @@ docker pull dogonthetree/nodeos-tps:latest
         ```bash
         cleos -u 'url' push action eosio.token transfer '["nodeostps111", "nodeostps112", "0.0012 EOS", "Memo"]' -p nodeostps111@active
         ```
+1. 使用nodeos-tps工具
+     ```bash
+    # <ip> <port> ip可以使用域名，ip+port连接的是p2p-peer-address
+    # chain_id是前面cleos get info查询出来的
+    # <user1> <private_key_of_user1> <user2> <private_key_of_user2> 分别是用于测试转账的用户和私钥
+    # TokenName是货币名称(例如：BOS)
+    # microseconds_interval表示每隔多少微秒发送一次transaction，例如：5000表示每隔5ms(毫秒)发送一次
+    # count_for_each表示每次发送的数据量
+    # 例如：5000 1 表示每个5ms发送1个transaction，即200TPS
+    # 2500 1 表示每个2.5ms发送1个transaction，即400TPS
+    docker run --net=host --name=tps -d dogonthetree/nodeos-tps:latest nodeos-tps <ip>  <port> <chain_id> <user1> <private_key_of_user1> <user2> <private_key_of_user2> <TokenName> eosio.token <microseconds_interval> <count_for_each>
+    ```
