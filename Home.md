@@ -29,6 +29,57 @@ docker pull dogonthetree/nodeos-tps:latest
         ```bash
         cleos -u 'url' push action eosio.token transfer '["nodeostps111", "nodeostps112", "0.0012 EOS", "Memo"]' -p nodeostps111@active
         ```
+1. 生成配置文件，配置文件格式如下
+    **注意：不要有空格，最后一行不要有回车**
+    ```
+    第一行:tps三个字母写死
+    第二行:<chain_id>
+    第三行:第一个测试转账的账户名
+    第四行:第一个测试转账的账户私钥
+    第五行:第二个测试转账的账户名
+    第六行:第二个测试转账的账户私钥
+    第七行:symbol (BOS/EOS/SYS ....)
+    第八行:eosio.token
+    第九行:每隔多少微秒发送一次transaction，例如5000表示每5毫秒发送一次
+    第十行:每次发送的transaction数量
+    第11行:peer节点的总个数，记为n
+    接下来的2n行是peer列表，每一个peer占用两行:第一行是peer的域名，第二行是peer的端口
+    ```
+    举个例子：
+    ```
+    tps
+    02ce5aa2a05e594cc3c041fc8989cf8ff4fd6efe828a23d7b3825d51b70fa2ed
+    nodeostps111
+    5KQwrPbwdL6PhXujxW37FSSQZ1JiwsKKkKKKKKkKKKKkkkkkkkk
+    nodeostps112
+    5KQwrPbwdL6PhXujxW37FSSQZ1JiwsKKkKKKKKkKKKKkkkkkkkk
+    EOS
+    eosio.token
+    100000
+    1
+    10
+    peer-boscore-lib-testnet-1-ali-ap-hongkongb-a.keosd.io
+    9876
+    peer-boscore-lib-testnet-1-ali-ap-jakartaa-bcd.keosd.io
+    9876
+    peer-boscore-lib-testnet-1-ali-ap-kualalumpura-efg.keosd.io
+    9876
+    peer-boscore-lib-testnet-1-ali-ap-munbaia-hij.keosd.io
+    9876
+    peer-boscore-lib-testnet-1-ali-ap-singaporeb-klm.keosd.io
+    9876
+    peer-boscore-lib-testnet-1-ali-eu-frankfurta-nop.keosd.io
+    9876
+    peer-boscore-lib-testnet-1-ali-eu-frankfurtb-qrs.keosd.io
+    9876
+    peer-boscore-lib-testnet-1-ali-us-siliconvalleya-tuv.keosd.io
+    9876
+    peer-boscore-lib-testnet-1-ali-us-virginiaa-wxy.keosd.io
+    9876
+    peer-boscore-lib-testnet-1-ali-us-virginiab-z.keosd.io
+    9876
+    ```
+
 1. 使用nodeos-tps工具
      ```bash
     # <ip> <port> ip可以使用域名，ip+port连接的是p2p-peer-address
